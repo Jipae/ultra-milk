@@ -1,0 +1,1006 @@
+/* =========================================================
+   PENGHAPUS TOTAL SOROTAN BIRU BAWAAN BROWSER
+========================================================= */
+/* 1. Menghapus kedipan biru saat disentuh di HP */
+* {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
+}
+
+/* 2. Menghapus kotak biru saat diklik/hover di PC */
+*:focus, 
+*:active, 
+*:focus-visible {
+    outline: none !important;
+}
+
+/* 3. Mencegah elemen tidak sengaja terblokir (highlight teks biru) */
+.dot, 
+.slider-btn, 
+.thumb-btn, 
+.box-item, 
+.box-item img, 
+button, 
+a {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+/* 4. Menghapus border bawaan gambar yang kadang jadi biru */
+img {
+    border-style: none;
+}
+
+/* =========================================================
+   RESET & VARIABEL WARNA (TEMA ULTRA MILK STRAWBERRY)
+========================================================= */
+:root {
+    --ultra-pink: #ffb6c1;       /* Pink Susu Soft */
+    --ultra-pink-dark: #ff6b81;  /* Pink Strawberry Gelap */
+    --ultra-red: #ff4757;        /* Merah Aksen */
+    --ultra-white: #ffffff;      /* Putih Susu */
+    --text-dark: #2f3542;        /* Warna Teks Gelap */
+    
+    /* Ini adalah warna background baru: Soft Pink yang kalem, elegan, dan tidak mencolok/terang */
+    --bg-light: #ffe4e8;         
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* =========================================================
+   HEADER & NAVIGASI
+========================================================= */
+.main-header {
+    background-color: var(--ultra-white);
+    box-shadow: 0 4px 6px rgba(255, 107, 129, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo-container .logo {
+
+    height: 50px; /* Sesuaikan dengan ukuran logo Anda */
+
+    width: auto;
+
+}
+.logo:hover {
+    transform: scale(1.05); /* Efek membesar sedikit saat disorot */
+}
+
+/* --- Penyesuaian Header agar Logo Besar Muat --- */
+.main-header {
+    padding: 15px 5%; /* Memberi ruang lebih lega di atas dan bawah */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* =========================================================
+   RESPONSIF LOGO DI HP
+========================================================= */
+@media (max-width: 768px) {
+    .logo {
+        height: 55px; /* Di HP jangan terlalu raksasa agar menu tidak berantakan */
+    }
+    
+    .main-header {
+        padding: 10px 15px;
+    }
+}
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 16px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.main-nav a:hover, .main-nav a.active {
+    background-color: var(--ultra-pink-dark);
+    color: var(--ultra-white);
+}
+
+/* =========================================================
+   SECTION 1: SLIDER FOTO UTAMA (RESPONSIF)
+========================================================= */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 15px; /* Membuat ujung slider sedikit melengkung */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================
+   PENGATURAN SLIDER PC (MENEMPEL PAS BORDER & ANTI GEPENG)
+========================================================= */
+.slider-container {
+    position: relative;
+    display: flex;
+    align-items: flex-start; /* Memastikan foto menempel ke batas atas */
+    width: 100%;
+    height: auto !important; /* Kotak akan menyesuaikan tinggi asli foto */
+}
+
+.slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.5s ease-in-out;
+    height: auto !important;
+}
+
+.slide {
+    flex: 0 0 100%;
+    width: 100% !important;
+    height: auto !important; /* Membiarkan tinggi proporsional alami */
+    display: block !important; /* Kunci menghilangkan celah putih gaib di bawah border */
+    object-fit: cover !important; /* Memaksa foto mengisi penuh sudut kotak */
+}
+
+/* Tombol Panah (Kiri & Kanan) */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    color: var(--ultra-red, #ff4757); /* Menggunakan warna merah Ultra Milk */
+    border: none;
+    font-size: 24px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.slider-btn:hover {
+    background-color: var(--ultra-red, #ff4757);
+    color: white;
+}
+
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+/* =========================================================
+   PERBAIKAN DOT ALA iPHONE - LEBIH SMOOTH & ELASTIS
+========================================================= */
+.slider-dots {
+    position: absolute;
+    bottom: 20px; 
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.2); /* Lebih terang transparannya */
+    backdrop-filter: blur(15px); /* Efek blur lebih kuat */
+    -webkit-backdrop-filter: blur(15px);
+    padding: 10px 18px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center; /* Memastikan titik tetap sejajar saat memanjang */
+    gap: 10px;
+    z-index: 10;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.dot {
+    display: block;
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    /* KUNCI: Timing function elastis */
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
+}
+
+/* Efek Hover */
+.dot:hover {
+    background-color: rgba(255, 255, 255, 0.7);
+    transform: scale(1.2);
+}
+
+/* Titik Aktif - Efek Memanjang yang Luwes */
+.dot.active {
+    background-color: #fff; /* Putih solid agar kontras */
+    width: 28px; /* Sedikit lebih panjang */
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.dot.active {
+    background-color: var(--ultra-red, #ff4757); /* Warna titik yang sedang aktif */
+    transform: scale(1.2); /* Sedikit membesar saat aktif */
+}
+
+/* =========================================================
+   MEDIA QUERY: PENYESUAIAN UNTUK HP (MOBILE)
+========================================================= */
+@media (max-width: 768px) {
+    /* Pastikan kotak foto menjadi 3 kolom di HP */
+    .box-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    /* Memaksa kotak foto ke-7 (Low Fat) pindah ke kolom ke-2 (tengah) di HP */
+    .box-container .box-item:last-child {
+        grid-column: 2;
+        justify-self: center;
+    }
+    
+    /* ... (biarkan kode css lain yang sudah ada di dalam media query ini) ... */
+}
+
+    /* Menyesuaikan tinggi gambar agar tidak terpotong terlalu banyak di HP */
+    .slide {
+        height: 220px; 
+    }
+
+    /* Mengecilkan ukuran tombol panah di HP agar tidak menutupi gambar */
+    .slider-btn {
+        font-size: 18px;
+        padding: 8px 12px;
+    }
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+
+    /* Mengecilkan ukuran titik-titik di HP */
+    .dot {
+        width: 10px;
+        height: 10px;
+    }
+
+/* =========================================================
+   SECTION 2: SLIDER/GRID KOTAK (THUMBNAILS)
+========================================================= */
+.box-menu-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 5%;
+}
+/* =========================================================
+   PART 1: CSS STRUKTUR SLIDER KOTAK BERPUTAR (LOOP)
+========================================================= */
+/* Container Section: Menghindari konten bocor keluar layar */
+.box-menu-section.carousel-section {
+    position: relative;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    overflow: hidden; /* Sembunyikan sisa kotak di luar layar */
+}
+
+/* =========================================================
+   PART 2: CSS DESAIN KOTAK, PANAH & MOBILE (ASLI)
+========================================================= */
+.carousel-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+.carousel-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Geseran yang mulus */
+    gap: 20px; /* Jarak antar kotak di PC */
+    width: max-content; /* Biarkan container melebar sesuai jumlah kotak */
+}
+
+.box-item {
+    flex: 0 0 auto; /* Ukuran kotak kaku */
+    width: 140px; /* Lebar PC */
+    scroll-snap-align: none; /* Matikan snap asli browser */
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+}
+
+.box-item img {
+    width: 100%;
+    height: 140px; /* Ukuran PC */
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid var(--ultra-white);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.box-item:hover {
+    transform: translateY(-8px);
+}
+
+/* Desain Tombol Panah Estetik */
+.thumb-btn {
+    background-color: var(--ultra-white);
+    color: var(--ultra-pink-dark);
+    border: 2px solid var(--ultra-pink-dark);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.thumb-btn:hover {
+    background-color: var(--ultra-pink-dark);
+    color: var(--ultra-white);
+}
+
+.thumb-prev { left: 10px; }
+.thumb-next { right: 10px; }
+
+/* Penyesuaian Responsif HP */
+@media (max-width: 768px) {
+    .box-item { 
+        width: 100px; /* Lebih kecil di HP */
+    }
+    .box-item img { 
+        height: 100px; 
+    }
+    .thumb-btn { 
+        width: 35px; height: 35px; font-size: 14px; 
+    }
+    .thumb-prev { left: 0px; }
+    .thumb-next { right: 0px; }
+    .carousel-container { 
+        gap: 10px; /* Jarak lebih rapat di HP */
+    }
+}
+
+/* =========================================================
+   SECTION 3: PENJELASAN INTI WEBSITE
+========================================================= */
+.core-info-section {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px 5%;
+    background-color: var(--ultra-white);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(255, 107, 129, 0.1);
+}
+
+.info-text {
+    flex: 1;
+    padding-right: 30px;
+}
+
+.info-text h2 {
+    color: var(--ultra-red);
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.info-text p {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #555;
+}
+
+.info-image {
+    flex: 1;
+}
+
+.info-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* =========================================================
+   SECTION 4: TIM SUPPORT
+========================================================= */
+.team-section {
+    text-align: center;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 5%;
+}
+
+.team-section h2 {
+    color: var(--ultra-red);
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.team-card {
+    background-color: var(--ultra-white);
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0 5px 15px rgba(255, 107, 129, 0.1);
+    border-top: 5px solid var(--ultra-pink-dark);
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+}
+
+.team-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 4px solid var(--bg-light);
+}
+
+.team-name {
+    color: var(--text-dark);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.team-role {
+    color: var(--ultra-pink-dark);
+    font-weight: 600;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.main-footer {
+    background-color: var(--ultra-pink-dark);
+    color: var(--ultra-white);
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+/* =========================================================
+   PENYESUAIAN KARTU LOW FAT (KHUSUS LAYAR PC)
+========================================================= */
+@media (min-width: 769px) {
+    .flavors-container #rasa-lowfat {
+        grid-column: 1 / -1 !important; 
+        justify-self: center !important; 
+        width: calc(50% - 15px) !important;
+    }
+}
+
+/* =========================================================
+   MEDIA QUERIES (RESPONSIF UNTUK HP / LAYAR KECIL)
+========================================================= */
+@media (max-width: 768px) {
+    /* Header Stack ke bawah */
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* Tinggi slider disesuaikan untuk HP */
+    .slide {
+        height: 250px; 
+    }
+
+    /* Menu kotak menjadi 3 kolom di HP */
+    .box-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Inti Website (Foto dan Teks atas-bawah) */
+    .core-info-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .info-text {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+
+    /* Tim Support atas-bawah */
+    .team-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* =========================================================
+   PART 1: EFEK SCROLL & HEADER VARIAN RASA
+========================================================= */
+/* Membuat guliran halaman menjadi halus saat menu diklik */
+html {
+    scroll-behavior: smooth;
+}
+
+.flavors-section {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 5%;
+}
+
+.flavors-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.flavors-header h2 {
+    color: var(--ultra-red);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.flavors-header p {
+    color: var(--text-dark);
+    font-size: 18px;
+}
+/* =========================================================
+   PART 2: GRID LAYOUT & KARTU RASA
+========================================================= */
+.flavors-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Membagi 2 kolom sejajar */
+    gap: 30px;
+}
+
+.flavor-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--ultra-white);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(255, 107, 129, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Penting: Memberi jarak atas agar kartu tidak tertutup header saat discroll otomatis */
+    scroll-margin-top: 100px; 
+}
+
+.flavor-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 107, 129, 0.2);
+}
+/* =========================================================
+   PART 3: GAMBAR, TEKS & RESPONSIVITAS MOBILE
+========================================================= */
+.flavor-item img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 20px;
+    border: 3px solid var(--bg-light);
+}
+
+.flavor-text h3 {
+    color: var(--ultra-pink-dark);
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.flavor-text p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Penyesuaian untuk layar HP / Tablet Kecil */
+@media (max-width: 768px) {
+    /* Kembalikan ukuran penjelasan Low Fat agar penuh dan otomatis di tengah di HP */
+    .flavors-container {
+        grid-template-columns: 1fr; /* Berubah jadi 1 kolom ke bawah di HP */
+    }
+    
+    .flavor-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .flavor-item img {
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+    }
+}
+    /* Kembalikan ukuran penjelasan Low Fat agar penuh di HP */
+    .flavors-container .flavor-item:last-child:nth-child(odd) {
+        width: 100%; 
+        grid-column: auto;
+    }
+
+/* =========================================================
+   STYLE SECTION ABOUT (ZIG-ZAG LAYOUT)
+========================================================= */
+.about-section {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+.container-about {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: #ff4757; /* Menggunakan warna spesifik yang Anda minta */
+    margin-bottom: 60px;
+    font-weight: bold;
+}
+.about-row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 80px;
+}
+
+/* Membalik posisi baris kedua */
+.about-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h3 {
+    font-size: 26px;
+    color: var(--ultra-red, #ff4757);
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 15px;
+    text-align: justify; /* Membuat teks terlihat rapi dan padat */
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================================
+   RESPONSIF UNTUK TAMPILAN HP
+========================================================= */
+@media (max-width: 768px) {
+    .about-row, .about-row.reverse {
+        flex-direction: column; /* Menumpuk ke bawah */
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .about-image {
+        order: -1; /* MEMAKSA GAMBAR DI ATAS PARAGRAF */
+        width: 100%;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .about-text p {
+        text-align: center; /* Teks rata tengah di HP agar lebih nyaman dibaca */
+    }
+
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+}
+/* =========================================================
+   STYLE KONTAK - SINGLE FLOATING CARD (PC & HP)
+========================================================= */
+.contact-floating-card {
+    /* Gaya Utama Sesuai Request */
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 40px 30px;
+    background-color: rgba(255, 255, 255, 0.9); /* Putih Transparan */
+    border-radius: 15px; /* Sisi Membulat 15px */
+    box-shadow: 0 5px 15px rgba(255, 107, 129, 0.15); /* Bayangan Soft Pink */
+    
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Judul & Sub-judul */
+.contact-title {
+    color: #ff4757; 
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.contact-details h2 {
+    color: #e84393;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+/* Container Peta agar Pas di Dalam Kartu */
+.map-container {
+    width: 100%;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+/* Daftar Informasi List */
+.info-list {
+    list-style: none;
+    padding: 0;
+    line-height: 2.2;
+    text-align: left; /* Biar rapi berjejer ke bawah */
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+}
+
+.info-list li {
+    font-size: 16px;
+    color: #333;
+}
+
+.info-list li i {
+    color: #ff4757;
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Sosmed Section */
+.social-contact-wrapper h3 {
+    color: #ff4757;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Tombol Sosmed Lingkaran */
+.social-btn {
+    width: 55px;
+    height: 55px;
+    background-color: #fff;
+    color: #ff4757;
+    border: 2px solid #ff4757;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    outline: none;
+}
+
+/* Hover Warna Brand Asli */
+.social-btn:hover { transform: translateY(-5px); color: white; border-color: transparent; }
+.social-btn.ig:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%,#d6249f 60%,#285AEB 90%); }
+.social-btn.tiktok:hover { background-color: #000; text-shadow: 2px 0 #ff0050, -2px 0 #00f2fe; }
+.social-btn.yt:hover { background-color: #ff0000; }
+.social-btn.tw:hover { background-color: #1da1f2; }
+.social-btn.fb:hover { background-color: #1877f2; }
+
+/* =========================================================
+   PENYESUAIAN KHUSUS HP (MOBILE)
+========================================================= */
+@media (max-width: 768px) {
+    .contact-floating-card {
+        margin: 30px 15px; /* Memberi jarak dari pinggir layar HP */
+        padding: 30px 20px;
+        width: auto;
+    }
+
+    .contact-title {
+        font-size: 26px;
+    }
+
+    .info-list {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .social-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+}
+    .social-links {
+        gap: 10px;
+    }
+
+/* Sosmed Lingkaran */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Biar di HP tidak menabrak pinggiran */
+}
+
+.social-btn {
+    width: 60px;
+    height: 60px;
+    background-color: #fff;
+    color: #ff4757;
+    border: 2px solid #ff4757;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    /* Mantra anti-biru */
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+/* --- Efek Hover Brand Color --- */
+.social-btn.ig:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%); color: white; border-color: transparent; }
+.social-btn.tiktok:hover { background-color: #000; color: white; border-color: #000; text-shadow: 2px 0 #ff0050, -2px 0 #00f2fe; }
+.social-btn.yt:hover { background-color: #ff0000; color: white; border-color: #ff0000; }
+.social-btn.tw:hover { background-color: #1da1f2; color: white; border-color: #1da1f2; }
+.social-btn.fb:hover { background-color: #1877f2; color: white; border-color: #1877f2; }
+
+.social-btn:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================================================
+   PENYESUAIAN KHUSUS HP (MOBILE)
+========================================================= */
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 40px 15px;
+    }
+
+    .info-box {
+        min-width: 100%; /* Kotak informasi jadi full lebar layar HP */
+        padding: 15px;
+    }
+
+    .social-btn {
+        width: 50px; /* Ukuran ikon agak kecil di HP agar muat sebaris */
+        height: 50px;
+        font-size: 22px;
+    }
+    
+    .social-links {
+        gap: 10px;
+    }
+}
+
+/* GAYA AWAL: LINGKARAN PINK & PUTIH */
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background-color: #ffffff;
+    color: #ff4757;
+    border: 2px solid #ff4757;
+    border-radius: 50%;
+    font-size: 28px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 10px rgba(255, 71, 87, 0.2);
+}
+
+/* =========================================================
+   EFEK HOVER: BERUBAH JADI WARNA ASLI APLIKASI
+========================================================= */
+/* Instagram: Gradien Khas IG */
+.social-btn.ig:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 15px rgba(220, 39, 67, 0.4);
+    transform: translateY(-5px); /* Efek lompat sedikit */
+}
+
+/* TikTok: Hitam dengan Efek Glitch */
+.social-btn.tiktok:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+    text-shadow: 2px 2px 0px #ff0050, -2px -2px 0px #00f2fe; /* Sihir teks warna TikTok */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+/* YouTube: Merah Khas YT */
+.social-btn.yt:hover {
+    background-color: #FF0000;
+    color: #ffffff;
+    border-color: #FF0000;
+    box-shadow: 0 8px 15px rgba(255, 0, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+/* Twitter/X: Biru Twitter */
+.social-btn.tw:hover {
+    background-color: #1DA1F2;
+    color: #ffffff;
+    border-color: #1DA1F2;
+    box-shadow: 0 8px 15px rgba(29, 161, 242, 0.4);
+    transform: translateY(-5px);
+}
+
+/* Facebook: Biru FB */
+.social-btn.fb:hover {
+    background-color: #1877F2;
+    color: #ffffff;
+    border-color: #1877F2;
+    box-shadow: 0 8px 15px rgba(24, 119, 242, 0.4);
+    transform: translateY(-5px);
+}
+
+/* =========================================================
+   TAMPILAN RESPONSIF HP
+========================================================= */
+@media (max-width: 768px) {
+    .social-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    
+    .info-item {
+        flex-direction: column; /* Teks turun ke bawah ikon agar rapi di HP */
+        gap: 5px;
+        text-align: center;
+    }
+}

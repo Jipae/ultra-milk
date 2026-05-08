@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Promo Ultra Milk Strawberry</title>
+    <!-- Menghubungkan CSS yang sama -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Library 3D Earth -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+    <body>
+
+        <!-- ================= HEADER & NAVIGASI ================= -->
+        <header class="main-header">
+            <div class="logo-container">
+                <img src="images/logo2.jpeg" alt="Logo Ultra Milk" class="logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <!-- Class 'active' dipindah ke menu Kontak -->
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="kontak.html" class="active">Kontak</a></li>
+                </ul>
+            </nav>
+        </header>
+        <!-- ================= KONTEN KONTAK ================= -->
+        <main style="max-width: 1000px; margin: 50px auto; padding: 30px; background-color: rgba(255, 255, 255, 0.9); border-radius: 15px; box-shadow: 0 5px 15px rgba(255, 107, 129, 0.1);">
+            <section class="contact-section">
+                <h1 style="color: var(--ultra-red); margin-bottom: 20px;">Kontak & Lokasi</h1>
+                
+                <!-- Kotak Peta (Google Maps Embed) -->
+                <div class="map-container" style="margin-bottom: 30px;">
+                    <!-- Anda bisa mengganti URL src di bawah ini dengan link embed Google Maps lokasi asli Anda nanti -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126907.03988636757!2d106.75885235820311!3d-6.275529599999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1604a187aeb%3A0xc54d662e071cffc7!2sJakarta%20Selatan%2C%20Kota%20Jakarta%20Selatan%2C%20Daerah%20Khusus%20Ibukota%20Jakarta!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="350" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <!-- Teks Data Diri / Hubungi Saya -->
+                <div class="contact-info">
+                    <h2 style="color: var(--ultra-pink-dark); margin-bottom: 15px;">Hubungi Saya</h2>
+                    <ul style="list-style-type: none; line-height: 2;">
+                        <li><strong>Nama:</strong> Admin Promo Ultra Milk</li>
+                        <li><strong>Profesi:</strong> Layanan Pelanggan & Web Developer</li>
+                        <li><strong>Email:</strong> halo@promoultramilk.co.id</li>
+                        <li><strong>WhatsApp:</strong> +62 812-3456-7890</li>
+                        <li><strong>Alamat Kantor:</strong> Jl. Raya Susu Segar No. 88, Jakarta Selatan, Indonesia</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <main class="contact-floating-card">
+            <section id="contact" class="contact-section">
+                <div class="contact-container">
+                    <h2 class="section-title">Hubungi Kami</h2>
+                    
+                    <p class="contact-desc">
+                        Punya pertanyaan atau saran? Kami selalu siap mendengar cerita dan masukan dari Anda!
+                    </p>
+
+                    <div class="contact-info-wrapper">
+                        <div class="info-box">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Jl. Raya Cimareme No. 131, Bandung, Jawa Barat</p>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-phone-alt"></i>
+                            <p>0-800-11-ULTRA (85872)</p>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-envelope"></i>
+                            <p>customer_care@ultrajaya.co.id</p>
+                        </div>
+                    </div>
+                    <br/>
+                    <h3 class="social-title">Ikuti Sosial Media Kami</h3>
+                    <br/>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/mymilk_id/" target="_blank" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@ultramym" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/@ultramilk3961" target="_blank" class="social-btn yt"><i class="fab fa-youtube"></i></a>
+                        <a href="https://twitter.com/ultramym" target="_blank" class="social-btn tw"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/MyMilk.id/" target="_blank" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </section>
+        </main>
+            <!-- ================= FOOTER ================= -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <p>&copy; 2026 Promo Ultra Milk Strawberry. All Rights Reserved.</p>
+                </div>
+            </footer>
+
+       <script src="script.js"></script>
+</body>
+</html>
